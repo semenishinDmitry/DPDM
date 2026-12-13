@@ -1,0 +1,27 @@
+Filters: "audit: stationary quadrature*"
+Randomness seeded to: 363303903
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+dpd_tests is a Catch2 v3.7.1 host application.
+Run with -? for options
+
+-------------------------------------------------------------------------------
+audit: stationary quadrature resolves an arbitrarily thin valid layer
+-------------------------------------------------------------------------------
+/Users/dmitrijsemenisin/Documents/dust_in_PPD/tests/cpp/test_audit.cpp:171
+...............................................................................
+
+/Users/dmitrijsemenisin/Documents/dust_in_PPD/tests/cpp/test_audit.cpp:176: FAILED:
+  CHECK( d.stationary_Hd()>0 )
+with expansion:
+  0.0 > 0
+
+/Users/dmitrijsemenisin/Documents/dust_in_PPD/tests/cpp/test_audit.cpp:177: FAILED:
+  CHECK_THAT( d.stationary_Hd(), WithinRel(reference,1e-8) )
+with expansion:
+  0.0 and 0.00000746919603419 are within 1e-06% of each other
+
+===============================================================================
+test cases: 1 | 1 failed
+assertions: 2 | 2 failed
+

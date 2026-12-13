@@ -1,0 +1,12 @@
+{
+  "case": "initial equal grains of final large-grain feedback example",
+  "radius_cm": 0.001,
+  "speed_cms": 10.0,
+  "charge_number_abs": 227.7469619568091,
+  "B_RMS_G": 0.007071067811865477,
+  "kinetic_energy_erg": 3.141592653589793e-07,
+  "unscreened_Coulomb_contact_energy_erg": 5.9832532030160384e-12,
+  "locked_dipole_contact_energy_abs_erg": 8.146198879424595e-17,
+  "Coulomb_to_kinetic": 1.9045286460608362e-05,
+  "magnetic_to_kinetic": 2.593015638140166e-10
+}

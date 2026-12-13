@@ -1,0 +1,15 @@
+# Synthetic disk, not Belmondo output. Reproduce with generate_profile.py.
+[run]
+name = "synthetic_imported_profile"
+t_end_yr = 1e6
+[particle]
+a_init_cm = 1.0
+r_init_au = 12.0
+[physics]
+sedimentation = false
+r_in_au = 5.0
+[disk]
+model = "tabulated"
+profile_table = "synthetic_disk.csv"
+profile_cubic = true
+reject_extrapolation = true

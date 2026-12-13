@@ -1,0 +1,58 @@
+[run]
+name = "dead_zone_trap"
+description = "1 cm grain trapped at the inner edge of a dead zone (illustrative disk)"
+t_end_yr = 3000000.0
+
+[particle]
+a_init_cm = 1.0
+rho_d = 3.0
+r_init_au = 15.0
+z_init_H = 3.0
+vr_init_cms = 0.0
+vz_init_cms = 0.0
+
+[physics]
+drag = "both"
+coagulation = false
+sedimentation = false
+dust_to_gas = 0.01
+sigma_mol_cm2 = 9.9999999999999998e-17
+mu = 2.2999999999999998
+r_in_au = 0.050000000000000003
+settle_eps = 0.0050000000000000001
+charge = "none"
+ion_mass_amu = 29.0
+
+[field]
+B0_G = 0.0
+exponent = 1.5
+br_over_bz = 0.0
+
+[disk]
+model = "self_consistent"
+perturbation = "dead_zone_edge"
+bump_amplitude = 2.0
+bump_r_au = 10.0
+bump_width_au = 1.0
+magnetic_tension = true
+profile_cubic = false
+reject_extrapolation = false
+alpha = 0.01
+mdot = 1.0
+mstar = 1.0
+vphi2vk = 0.99870000000000003
+T1 = 240.0
+rho1 = 2.5000000000000002e-10
+ur1 = -30.0
+H1 = 0.029999999999999999
+
+[solver]
+method = "auto"
+rtol = 1e-08
+atol = [9.9999999999999998e-13, 9.9999999999999998e-17, 9.9999999999999998e-13, 9.9999999999999998e-13, 9.9999999999999998e-17, 9.9999999999999998e-13]
+max_steps = 20000000
+linear_solver = "dense_lu"
+bdf_max_order = 5
+
+[output]
+save_steps = true

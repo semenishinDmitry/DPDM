@@ -1,0 +1,4 @@
+{
+  "status": "failed_reference",
+  "reason": "DOP853 accurate free-flight states skipped both contact-event crossings with max_step=2; nonmagnetic b=0.98 was falsely classified as no collision. Reference max_step reduced to 0.025; not a DPDM physical-kernel defect."
+}

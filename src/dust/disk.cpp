@@ -4,6 +4,7 @@
 #include <cmath>
 #include <fstream>
 #include <map>
+#include <set>
 #include <sstream>
 #include <stdexcept>
 
@@ -50,24 +51,33 @@ ProfileTable load_profile_table(const std::string& path) {
     std::ifstream in(path);
     if (!in) throw std::runtime_error("cannot open profile table '" + path + "'");
     ProfileTable t;
+    t.provenance = path;
     std::vector<std::string> cols;
     std::string line;
     while (std::getline(in, line)) {
-        if (line.empty() || line[0] == '#') continue;
+        if (line.find_first_not_of(" \r\t") == std::string::npos) continue;
+        if (line[line.find_first_not_of(" \t")] == '#') { t.provenance += "\n" + line; continue; }
         for (char& c : line)
             if (c == ',' || c == ';' || c == '\t') c = ' ';
         std::istringstream ss(line);
         if (cols.empty()) {
             std::string name;
-            while (ss >> name) cols.push_back(name);
+            const std::set<std::string> allowed{"r_au","T_K","rho_gcc","ur_cms","H_au","beta","Bz_G","Br_G","Sigma_gcm2","P_dyn_cm2"};
+            std::set<std::string> seen;
+            while (ss >> name) {
+                if (!allowed.count(name) || !seen.insert(name).second) throw std::runtime_error("profile table: unknown or duplicate column " + name);
+                cols.push_back(name);
+            }
             continue;
         }
         std::map<std::string, double> row;
         for (const auto& c : cols) {
             double v;
             if (!(ss >> v)) throw std::runtime_error("profile table '" + path + "': short row");
+            if (!std::isfinite(v)) throw std::runtime_error("profile table: nonfinite value");
             row[c] = v;
         }
+        std::string extra; if (ss >> extra) throw std::runtime_error("profile table: extra value");
         auto need = [&](const char* k) {
             auto it = row.find(k);
             if (it == row.end()) throw std::runtime_error(std::string("profile table: missing column ") + k);
@@ -78,19 +88,32 @@ ProfileTable load_profile_table(const std::string& path) {
         t.rho_gcc.push_back(need("rho_gcc"));
         t.ur_cms.push_back(need("ur_cms"));
         t.H_au.push_back(need("H_au"));
+        if (row.count("Sigma_gcm2")) {
+            t.Sigma_gcm2.push_back(row["Sigma_gcm2"]);
+            const double expected = std::sqrt(2*cgs::pi)*need("rho_gcc")*need("H_au")*cgs::au;
+            if (!(row["Sigma_gcm2"]>0) || std::abs(row["Sigma_gcm2"]/expected-1)>0.01)
+                throw std::runtime_error("profile table: Sigma inconsistent with Gaussian vertical structure");
+        }
+        if (row.count("P_dyn_cm2")) {
+            const double expected=need("rho_gcc")*cgs::k_B*need("T_K")/(2.3*cgs::m_p);
+            if (!(row["P_dyn_cm2"]>0) || std::abs(row["P_dyn_cm2"]/expected-1)>0.01)
+                throw std::runtime_error("profile table: pressure inconsistent with mu=2.3 ideal EOS");
+        }
         if (row.count("beta")) t.beta.push_back(row["beta"]);
         if (row.count("Bz_G")) t.Bz_G.push_back(row["Bz_G"]);
         if (row.count("Br_G")) t.Br_G.push_back(row["Br_G"]);
     }
     if (t.r_au.size() < 3) throw std::runtime_error("profile table '" + path + "' needs >= 3 rows");
+    DiskParams checked; checked.model=DiskModel::Tabulated; checked.table=t;
+    (void)Disk(checked); // validate all columns before returning imported data
     return t;
 }
 
 namespace {
 bool increasing_positive(const std::vector<double>& r) {
-    if (r.empty() || !(r.front() > 0)) return false;
+    if (r.empty() || !(r.front() > 0) || !std::isfinite(r.front())) return false;
     for (std::size_t i = 1; i < r.size(); ++i)
-        if (!(r[i] > r[i - 1])) return false;
+        if (!(r[i] > r[i - 1]) || !std::isfinite(r[i])) return false;
     return true;
 }
 }  // namespace
@@ -111,7 +134,7 @@ Disk::Disk(const DiskParams& p) : p_(p) {
         if (p.beta_r_au.size() != p.beta_values.size() || p.beta_r_au.size() < 2 || !increasing_positive(p.beta_r_au))
             throw std::invalid_argument("disk: beta table needs >= 2 increasing positive radii with values");
         for (double b : p.beta_values)
-            if (!(b < 1.0)) throw std::invalid_argument("disk: beta values must be < 1");
+            if (!(b < 1.0) || !std::isfinite(b)) throw std::invalid_argument("disk: beta values must be < 1");
         for (double r : p.beta_r_au) log_r_.push_back(std::log(r));
         tab_beta_ = p.beta_values;
     } else if (p.model == DiskModel::Tabulated) {
@@ -123,7 +146,19 @@ Disk::Disk(const DiskParams& p) : p_(p) {
         for (std::size_t i = 0; i < n; ++i)
             if (!(t.T_K[i] > 0 && t.rho_gcc[i] > 0 && t.H_au[i] > 0))
                 throw std::invalid_argument("disk: profile table T, rho, H must be > 0");
+        for (const auto* column : {&t.T_K, &t.rho_gcc, &t.H_au, &t.ur_cms, &t.beta, &t.Bz_G, &t.Br_G, &t.Sigma_gcm2}) {
+            if (!column->empty() && column->size()!=n) throw std::invalid_argument("disk: optional column length mismatch");
+            for (double v:*column) if (!std::isfinite(v)) throw std::invalid_argument("disk: nonfinite profile value");
+        }
+        if (t.Bz_G.empty()!=t.Br_G.empty()) throw std::invalid_argument("disk: Bz and Br must be supplied together");
         for (double r : t.r_au) log_r_.push_back(std::log(r));
+        if(p.profile_cubic) {
+            auto logs=[](const std::vector<double>& values) { std::vector<double> out; out.reserve(values.size()); for(double v:values) out.push_back(std::log(v)); return out; };
+            const auto lt=logs(t.T_K),lrho=logs(t.rho_gcc); auto lp=lt;
+            for(std::size_t i=0;i<n;++i) lp[i]+=lrho[i];
+            logT_=numerics::Pchip(log_r_,lt);
+            logH_=numerics::Pchip(log_r_,logs(t.H_au)); logPressure_=numerics::Pchip(log_r_,lp);
+        }
         if (!t.beta.empty()) {
             if (t.beta.size() != n) throw std::invalid_argument("disk: beta column length mismatch");
             tab_beta_ = t.beta;
@@ -144,16 +179,23 @@ Disk::Disk(const DiskParams& p) : p_(p) {
             }
         }
         for (double b : tab_beta_)
-            if (!(b < 1.0)) throw std::invalid_argument("disk: beta must be < 1");
+            if (!(b < 1.0) || !std::isfinite(b)) throw std::invalid_argument("disk: beta must be < 1");
     }
 }
 
 double Disk::tab_interp(const std::vector<double>& v, double lr, bool log_values) const {
+    if (!std::isfinite(lr)) throw std::invalid_argument("disk: invalid radius");
+    if (p_.reject_extrapolation && (lr<log_r_.front() || lr>log_r_.back())) throw std::out_of_range("disk: radius outside profile");
     if (lr <= log_r_.front()) return v.front();
     if (lr >= log_r_.back()) return v.back();
     const auto it = std::upper_bound(log_r_.begin(), log_r_.end(), lr);
     const auto i = static_cast<std::size_t>(it - log_r_.begin());
     const double w = (lr - log_r_[i - 1]) / (log_r_[i] - log_r_[i - 1]);
+    if (log_values && p_.profile_cubic) {
+        if (&v==&p_.table.rho_gcc) return std::exp(logPressure_.evaluate(lr).value-logT_.evaluate(lr).value);
+        const auto* interp=&v==&p_.table.T_K ? &logT_ : &logH_;
+        return std::exp(interp->evaluate(lr).value);
+    }
     if (log_values) return std::exp(std::log(v[i - 1]) + w * (std::log(v[i]) - std::log(v[i - 1])));
     return v[i - 1] + w * (v[i] - v[i - 1]);
 }
@@ -250,6 +292,21 @@ double Disk::beta_self_consistent(double r) const {
 }
 
 double Disk::beta(double r) const {
+    if(p_.model==DiskModel::Tabulated && p_.profile_cubic && p_.table.beta.empty()) {
+        const double lr=std::log(r);
+        // Apply the same explicit boundary policy to every field query.
+        (void)temperature(r);
+        const double query=std::clamp(lr,log_r_.front(),log_r_.back());
+        const double gradient=logPressure_.evaluate(query).derivative;
+        const double vk2=cgs::GM_sun*p_.mstar/(r*cgs::au);
+        double b=-cgs::k_B*temperature(r)/(p_.mu*cgs::m_p)*gradient/vk2;
+        if(p_.magnetic_tension && !p_.table.Bz_G.empty()) {
+            const double sigma=p_.table.Sigma_gcm2.empty() ? rho_mid(r)*scale_height(r)*cgs::au : tab_interp(p_.table.Sigma_gcm2,lr,false);
+            b+=r*cgs::au*Bz(r)*Br(r)/(4*cgs::pi*sigma*vk2);
+        }
+        if(!std::isfinite(b) || b>=1) throw std::domain_error("disk: invalid derived beta");
+        return b;
+    }
     switch (p_.model) {
         case DiskModel::Analytic: return 1.0 - p_.vphi2vk * p_.vphi2vk;
         case DiskModel::TabulatedBeta:
@@ -261,6 +318,11 @@ double Disk::beta(double r) const {
 
 double Disk::dbeta_dr(double r) const {
     if (p_.model == DiskModel::Analytic) return 0.0;
+    if(p_.model==DiskModel::Tabulated && p_.profile_cubic && p_.table.beta.empty()) {
+        const double lo=p_.table.r_au.front(),hi=p_.table.r_au.back(),h=1e-5*r;
+        const double a=std::max(lo,r-h),b=std::min(hi,r+h);
+        return b>a ? (beta(b)-beta(a))/(b-a) : 0;
+    }
     if (tabulated()) {
         const double lr = std::log(r);
         if (lr <= log_r_.front() || lr >= log_r_.back()) return 0.0;
@@ -288,7 +350,7 @@ Disk::Local Disk::local(double r, double z) const {
         L.ur = tab_interp(p_.table.ur_cms, lr, false);
         const double q = z / L.H;
         L.rho = tab_interp(p_.table.rho_gcc, lr, true) * std::exp(-0.5 * q * q);
-        L.beta = tab_interp(tab_beta_, lr, false);
+        L.beta = beta(r);
         return L;
     }
     const double lr = std::log(r);
@@ -314,13 +376,22 @@ Disk::Derivs Disk::derivs(double r) const {
         d.dlnB = -p_.field.exponent / r;
         return d;
     }
+    if(r<p_.table.r_au.front() || r>p_.table.r_au.back()) {
+        (void)temperature(r); // enforce rejection, otherwise constant extension
+        return d;
+    }
     // Tables: piecewise derivatives via central differences in log r.
     const double h = 1e-6;
-    const double rp = r * (1 + h), rm = r * (1 - h), dr = rp - rm;
+    const double rp = std::min(p_.table.r_au.back(),r*(1+h)), rm = std::max(p_.table.r_au.front(),r*(1-h)), dr=rp-rm;
     d.dlnT = (std::log(temperature(rp)) - std::log(temperature(rm))) / dr;
     d.dlnrho = (std::log(rho_mid(rp)) - std::log(rho_mid(rm))) / dr;
     d.dlnH = (std::log(scale_height(rp)) - std::log(scale_height(rm))) / dr;
     d.dur = (ur_cgs(rp) - ur_cgs(rm)) / dr;
+    if(p_.profile_cubic && r>=p_.table.r_au.front() && r<=p_.table.r_au.back()) {
+        d.dlnT=logT_.evaluate(std::log(r)).derivative/r;
+        d.dlnrho=(logPressure_.evaluate(std::log(r)).derivative-logT_.evaluate(std::log(r)).derivative)/r;
+        d.dlnH=logH_.evaluate(std::log(r)).derivative/r;
+    }
     d.dbeta = dbeta_dr(r);
     const double bp = Bz(rp), bm = Bz(rm);
     d.dlnB = (bp != 0 && bm != 0 && (bp > 0) == (bm > 0)) ? (std::log(std::abs(bp)) - std::log(std::abs(bm))) / dr : 0.0;

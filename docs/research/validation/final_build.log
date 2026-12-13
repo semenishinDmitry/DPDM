@@ -1,0 +1,11 @@
+[1/11] Building CXX object CMakeFiles/dpd_dust.dir/src/dust/diffusion.cpp.o
+[2/11] Building CXX object CMakeFiles/dpd_dust.dir/src/research/transport.cpp.o
+[3/11] Building CXX object CMakeFiles/dustppd.dir/apps/dustppd_cli.cpp.o
+[4/11] Building CXX object tests/cpp/CMakeFiles/dpd_tests.dir/test_audit.cpp.o
+[5/11] Building CXX object tests/cpp/CMakeFiles/dpd_tests.dir/test_sde.cpp.o
+[6/11] Building CXX object tests/cpp/CMakeFiles/dpd_tests.dir/test_research.cpp.o
+[7/11] Building CXX object CMakeFiles/dpd_dust.dir/src/research/experiments.cpp.o
+[8/11] Linking CXX static library libdpd_dust.a
+[9/11] Linking CXX executable dustppd
+[10/11] Linking CXX executable tests/cpp/dpd_alloc_audit
+[11/11] Linking CXX executable tests/cpp/dpd_tests

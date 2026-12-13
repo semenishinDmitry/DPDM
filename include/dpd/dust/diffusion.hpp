@@ -8,7 +8,8 @@
 // St(z) uses the drag law of the model (grows as exp(z^2 / 2H^2) in the Epstein regime).
 // Zero-flux stationary state: d ln(rho_d / rho_g) / dz = v_s / D, computed here by
 // quadrature as an exact reference; for constant St it is Gaussian with
-//   H_d = H sqrt(alpha_t / (alpha_t + St))   (Dubrulle et al. 1995).
+//   H_d = H sqrt(alpha_t / (alpha_t + St*(1+St^2))); for St^2 << 1 this
+// reduces to H sqrt(alpha_t/(alpha_t+St)) (Dubrulle et al. 1995).
 #pragma once
 
 #include "dpd/dust/model.hpp"
@@ -39,9 +40,10 @@ public:
     [[nodiscard]] double relaxation_time() const;
 
 private:
+    [[nodiscard]] DragState local_drag(double z) const;
     double log_ratio(double z) const;  // ln(rho_d / rho_g) relative to z = 0
     const DustModel& m_;
-    double r_, a_, alpha_, om_, H_;
+    double r_, a_, alpha_, om_, H_, T_, rho0_;
 };
 
 struct DiffusionRunConfig {

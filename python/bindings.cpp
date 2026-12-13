@@ -14,6 +14,7 @@
 
 #include "dpd/dust/config.hpp"
 #include "dpd/dust/diffusion.hpp"
+#include "dpd/research/experiments.hpp"
 #include "dpd/dust/traps.hpp"
 #include "dpd/dust/io.hpp"
 #include "dpd/dust/run.hpp"
@@ -347,6 +348,10 @@ PYBIND11_MODULE(_core, m) {
                       [](dust::RunConfig& c, double v) { c.disk.bump_r_au = v; })
         .def_property("bump_width_au", [](const dust::RunConfig& c) { return c.disk.bump_width_au; },
                       [](dust::RunConfig& c, double v) { c.disk.bump_width_au = v; })
+        .def_property("profile_cubic", [](const dust::RunConfig& c) { return c.disk.profile_cubic; },
+                      [](dust::RunConfig& c, bool v) { c.disk.profile_cubic = v; })
+        .def_property("reject_extrapolation", [](const dust::RunConfig& c) { return c.disk.reject_extrapolation; },
+                      [](dust::RunConfig& c, bool v) { c.disk.reject_extrapolation = v; })
         .def_property("magnetic_tension", [](const dust::RunConfig& c) { return c.disk.magnetic_tension; },
                       [](dust::RunConfig& c, bool v) { c.disk.magnetic_tension = v; })
         .def_property("B0_G", [](const dust::RunConfig& c) { return c.disk.field.B0_G; },
@@ -379,6 +384,8 @@ PYBIND11_MODULE(_core, m) {
                    std::to_string(c.r_init_au) + " au>";
         });
 
+    m.def("run_research", &dpd::research::run_experiment, py::arg("config_path"), py::arg("output_directory"),
+          py::call_guard<py::gil_scoped_release>(), "Run a configured reduced model into a new results directory.");
     m.def("load_config", &dust::load_config, py::arg("path"), py::arg("overrides") = std::vector<std::string>{});
     m.def("parse_config", &dust::parse_config, py::arg("text"), py::arg("base_dir") = ".",
           py::arg("overrides") = std::vector<std::string>{});

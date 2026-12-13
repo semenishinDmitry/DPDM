@@ -1,0 +1,5 @@
+[1/5] Building CXX object CMakeFiles/dpd_dust.dir/src/research/experiments.cpp.o
+[2/5] Linking CXX static library libdpd_dust.a
+[3/5] Linking CXX executable tests/cpp/dpd_alloc_audit
+[4/5] Linking CXX executable dustppd
+[5/5] Linking CXX executable tests/cpp/dpd_tests

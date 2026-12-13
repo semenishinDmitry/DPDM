@@ -1,0 +1,97 @@
+Filters: [audit]
+Randomness seeded to: 1810927576
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+dpd_tests is a Catch2 v3.7.1 host application.
+Run with -? for options
+
+-------------------------------------------------------------------------------
+audit: weak-field ambipolar coefficient retains its quadratic limit
+-------------------------------------------------------------------------------
+/Users/dmitrijsemenisin/Documents/dust_in_PPD/tests/cpp/test_audit.cpp:15
+...............................................................................
+
+/Users/dmitrijsemenisin/Documents/dust_in_PPD/tests/cpp/test_audit.cpp:21: FAILED:
+  CHECK_THAT( d.ambipolar_cm2_s, WithinRel(d.ohmic_cm2_s*be*bi,1e-12) )
+with expansion:
+  0.0 and 0.00000000000000165 are within 1e-10% of each other
+
+-------------------------------------------------------------------------------
+audit: stiff drag retains a small nonzero terminal velocity
+-------------------------------------------------------------------------------
+/Users/dmitrijsemenisin/Documents/dust_in_PPD/tests/cpp/test_audit.cpp:24
+...............................................................................
+
+/Users/dmitrijsemenisin/Documents/dust_in_PPD/tests/cpp/test_audit.cpp:30: FAILED:
+  CHECK_THAT( p[0].velocity_cms[0], WithinRel(1e-20,1e-12) )
+with expansion:
+  0.0 and 0.0 are within 1e-10% of each other
+
+-------------------------------------------------------------------------------
+audit: weak drag displacement avoids cancellation
+-------------------------------------------------------------------------------
+/Users/dmitrijsemenisin/Documents/dust_in_PPD/tests/cpp/test_audit.cpp:32
+...............................................................................
+
+/Users/dmitrijsemenisin/Documents/dust_in_PPD/tests/cpp/test_audit.cpp:38: FAILED:
+  CHECK_THAT( p[0].position_cm[0], WithinRel(h*h/(2*tau)*(1-h/(3*tau)),1e-12) )
+with expansion:
+  0.0 and 0.0 are within 1e-10% of each other
+
+-------------------------------------------------------------------------------
+audit: malformed snapshot is not counted as escaped dust
+-------------------------------------------------------------------------------
+/Users/dmitrijsemenisin/Documents/dust_in_PPD/tests/cpp/test_audit.cpp:40
+...............................................................................
+
+/Users/dmitrijsemenisin/Documents/dust_in_PPD/tests/cpp/test_audit.cpp:44: FAILED:
+  CHECK_THROWS_AS( transport(p,f,0,1,1), std::invalid_argument )
+because no exception was thrown where one was expected:
+
+/Users/dmitrijsemenisin/Documents/dust_in_PPD/tests/cpp/test_audit.cpp:45: FAILED:
+  CHECK( p[0].active )
+with expansion:
+  false
+
+-------------------------------------------------------------------------------
+audit: wide mass ranges permit a catalytic large bin
+-------------------------------------------------------------------------------
+/Users/dmitrijsemenisin/Documents/dust_in_PPD/tests/cpp/test_audit.cpp:47
+...............................................................................
+
+/Users/dmitrijsemenisin/Documents/dust_in_PPD/tests/cpp/test_audit.cpp:50: FAILED:
+  REQUIRE_NOTHROW( coagulate(p,K,1,0.01) )
+due to unexpected exception with message:
+  population positivity failure
+
+-------------------------------------------------------------------------------
+audit: a single SDE output has nonzero measured height and independent-path
+       error
+-------------------------------------------------------------------------------
+/Users/dmitrijsemenisin/Documents/dust_in_PPD/tests/cpp/test_audit.cpp:53
+...............................................................................
+
+/Users/dmitrijsemenisin/Documents/dust_in_PPD/tests/cpp/test_audit.cpp:59: FAILED:
+  CHECK_THAT( r.Hd_simulated_au, WithinRel(std::sqrt(mean),1e-12) )
+with expansion:
+  0.0 and 0.2339045099001224 are within 1e-10% of each other
+
+/Users/dmitrijsemenisin/Documents/dust_in_PPD/tests/cpp/test_audit.cpp:60: FAILED:
+  CHECK_THAT( r.Hd_stat_error_au, WithinRel(std::sqrt(var)/(2*std::sqrt(mean)),1e-12) )
+with expansion:
+  0.0 and 0.00531734648627742 are within 1e-10% of each other
+
+-------------------------------------------------------------------------------
+audit: neutral stationary-drift formula rejects active Lorentz dynamics
+-------------------------------------------------------------------------------
+/Users/dmitrijsemenisin/Documents/dust_in_PPD/tests/cpp/test_audit.cpp:62
+...............................................................................
+
+/Users/dmitrijsemenisin/Documents/dust_in_PPD/tests/cpp/test_audit.cpp:65: FAILED:
+  CHECK_THROWS_AS( dust::stationary_vr_cms(dust::DustModel(d,g),10,1e-4), std::invalid_argument )
+because no exception was thrown where one was expected:
+
+===============================================================================
+test cases:  8 | 1 passed | 7 failed
+assertions: 14 | 5 passed | 9 failed
+

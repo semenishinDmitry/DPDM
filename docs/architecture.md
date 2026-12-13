@@ -56,3 +56,14 @@ Implement `OdeSystem` (`size`, `rhs`, optionally `jacobian`/`jvp`/`in_domain`) a
 `dpd::ode::integrate`. For large stiff systems pass `linear_solver = Gmres` and,
 ideally, a `Preconditioner`. From Python, `dustppd.solve(fun, t_span, y0, ...)` accepts
 any callable (slower: the GIL is re-acquired for every RHS call).
+
+## Reduced research components
+
+`include/dpd/numerics/pchip.hpp` supplies allocation-free shape-preserving evaluation.
+`include/dpd/research/` and `src/research/` contain CGS magnetic moments/population
+balance, prescribed field providers and particle transport, independent vertical
+finite volumes, mean-charge chemistry/conductivities, and experiment orchestration.
+They link into `dpd_dust`; the ODE/SDE core remains independent. The `research`
+CLI and Python `run_research` share one TOML execution path. Python scripts only
+archive inputs and plot saved diagnostics. See `docs/research/models.md` for
+coordinate, unit, boundary, and coupling conventions.

@@ -1,0 +1,23 @@
+{
+  "name": "paper_1m_100au",
+  "status": "terminal_event",
+  "message": "terminal event 'inner_edge'",
+  "reached_inner_edge": true,
+  "t_final_yr": 304661.149163,
+  "r_final_au": 0.0499999999999,
+  "a_final_cm": 100,
+  "t_drift_yr": 304661.149163,
+  "t_settle_first_yr": 251.147313745,
+  "t_settle_last_yr": 16308.5105043,
+  "vr_max_cms": 5463.02877381,
+  "r_at_vr_max_au": 0.362475973784,
+  "a_max_cm": 100,
+  "max_Re": 4.33710591212,
+  "trapped": false,
+  "r_trap_au": null,
+  "stokes_regime_seen": true,
+  "final_method": "bdf",
+  "wall_time_s": 0.009522791,
+  "warnings": ["Stokes drag used with Re up to 4.337106 > 1: Eq. (2) is outside its validity range (paper uses Re < 1 law only)"],
+  "stats": {"n_rhs": 46777, "n_jac": 856, "n_lu": 4090, "n_steps": 12027, "n_reject_error": 1365, "n_reject_newton": 37, "n_newton_iter": 26179, "n_linear_iter": 0, "n_lost_increment": 2, "h_min": 0.00296328775951, "h_max": 1864.2904402, "switches": [{"t_yr": 47890.949191, "from": "dopri5", "to": "bdf", "reason": "step size pinned at explicit stability boundary: 40 of last 50 steps had h*|lambda| >= 2.275000"}]}
+}

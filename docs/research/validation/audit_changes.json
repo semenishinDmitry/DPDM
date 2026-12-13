@@ -1,0 +1,80 @@
+{
+  "baseline_source_archive": "results/research_final/source.tar.gz",
+  "changed_preexisting_files": [
+    {
+      "path": "README.md",
+      "baseline_sha256": "a468daa7a92326de12aa15f190af1fa23616dac4734f746644ddf9c0675d80b9",
+      "audit_sha256": "94660ec4b2a26c62179c4c39381850ab056255e55fbd8caa517729d5c270f6c3"
+    },
+    {
+      "path": "configs/research/alma_settling.toml",
+      "baseline_sha256": "b26aa20c509e9e88b295b4f6fa5f395cbd36ec5d95898958abe84693bbe23807",
+      "audit_sha256": "54ea7d4c131defd7c3ca177c3a423fe4e8af1455ec9b23f9bab8d43916b913fd"
+    },
+    {
+      "path": "docs/research/PROGRESS.md",
+      "baseline_sha256": "b934d2fab0065efbb77559d8ec5c9bc3910711fc02cbb7fe015be7d134345ef5",
+      "audit_sha256": "fac32c8955e608dabc9c262eb6b9b2b19c842e016345eaa24fc90fa1548beb03"
+    },
+    {
+      "path": "docs/research/REPORT.md",
+      "baseline_sha256": "cf174aa9496cf2c479737d7b68039bba1cb0af01ab8115e51a7d668c3eb6230e",
+      "audit_sha256": "b5bdbca912d9f102efacb53491407e41610192978d2157177a16eddcc44dc018"
+    },
+    {
+      "path": "docs/research/models.md",
+      "baseline_sha256": "33e1896fba7f9c9ef5550cd3e2647b95801e665723a402f6a2d655d0adff4b14",
+      "audit_sha256": "7261072544fdf2f7a8ee5ea27fea0fe1ff4563c83b1725d1936fc272a4f4992e"
+    },
+    {
+      "path": "include/dpd/dust/diffusion.hpp",
+      "baseline_sha256": "a6e3df5ceed3d2b914103f8290cee9a32a768a6e5ba1e907317ab0e580ea4a94",
+      "audit_sha256": "8789838e84949652bd392fc828a4c014d7f62de7590d98f907cb2b5fb16a8071"
+    },
+    {
+      "path": "scripts/research/plot.py",
+      "baseline_sha256": "9fbd337ce264bac623896997b327a8001da92e6784e2a28d67385bc12f5f319b",
+      "audit_sha256": "506369c8a95c8a66b2211142fecf87a74e86619f310a0a1a9eb1861ed07eb029"
+    },
+    {
+      "path": "src/dust/diffusion.cpp",
+      "baseline_sha256": "c54f7eabe0cc3f41cf580176e150c5105a2cbfbbb404182ba0dfd0bba7533a61",
+      "audit_sha256": "5d3a095c636503e72f628fb3deaba6726e474d8586f5d73b6060b3b4f07bbe02"
+    },
+    {
+      "path": "src/dust/traps.cpp",
+      "baseline_sha256": "61ee32e1f703b1ce03f0ee15fbd91689ce3c7134f6497a024ac48e2f5b2d01e9",
+      "audit_sha256": "d3691d150fbf6ac22f5b1d28281c1533574db42fb48fde85000fa08d49dc70d2"
+    },
+    {
+      "path": "src/ode/sde.cpp",
+      "baseline_sha256": "0721503ac15ec955c2d1ca48eb99f458bc54a5625a6f1701464d5f2a5acb0b23",
+      "audit_sha256": "43434be0600e0e95111269bc8a75b841178b883466788771183b857722ecc72d"
+    },
+    {
+      "path": "src/research/chemistry.cpp",
+      "baseline_sha256": "72facfd77298e19fdd544a58757f9350121832883bc163bcb61024f5999f52fd",
+      "audit_sha256": "d58d0a761a21b1dfce7e2abe12e5aa830f0b9166a12cc2d7aff2d9f5919e507f"
+    },
+    {
+      "path": "src/research/coagulation.cpp",
+      "baseline_sha256": "21c557f04cbcbb77446256264b4785fb1c2df6d3a1f9b52ffb1241426ab770b3",
+      "audit_sha256": "80d9f190b96a559b4153ad1bfc0cdc2fe2651f9b7183ac05cb533c7b8dc97e02"
+    },
+    {
+      "path": "src/research/experiments.cpp",
+      "baseline_sha256": "3e437174040040d5ed871c0c1e38eff119b42b513851b418972a30875fca3279",
+      "audit_sha256": "a844a86e54ab76b6a1e58b67d3e522d2e6c0af1b6289f23f5242c2aed2e80441"
+    },
+    {
+      "path": "src/research/transport.cpp",
+      "baseline_sha256": "871b75bab2123e47cfcd2a446066fdd44e9357d4463e56a11de373602472321f",
+      "audit_sha256": "4ca5f0cddc5be9981e620279e96c1c2c8a24febe5932ce8a5b6b700e8e37b553"
+    },
+    {
+      "path": "tests/cpp/CMakeLists.txt",
+      "baseline_sha256": "2d1caaa33d021e37903956955b3f33492242e3ea7a4fb17e7b19c8f47de66ea2",
+      "audit_sha256": "8c4329e5861b980a2895b8b1162cd15b9cc22fcc8b11bce8d8ff6e51a2404c46"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+WARNING: The directory '/Users/dmitrijsemenisin/Library/Caches/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Processing ./.
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: dustppd
+  Building wheel for dustppd (pyproject.toml): started
+  Building wheel for dustppd (pyproject.toml): finished with status 'done'
+  Created wheel for dustppd: filename=dustppd-0.1.1-cp39-cp39-macosx_27_0_arm64.whl size=814327 sha256=72502de665f675242bc6ed879ccdd06ab13c86f5b4d4438e231840f782dc4d99
+  Stored in directory: /private/var/folders/3z/xw9x9tjd4jngccdy0vb2521r0000gn/T/pip-ephem-wheel-cache-yn06tfeq/wheels/38/30/8f/2c32233ecc1700af3be580f973a058ae9466bf207881198a70
+Successfully built dustppd
+Installing collected packages: dustppd
+Successfully installed dustppd-0.1.0

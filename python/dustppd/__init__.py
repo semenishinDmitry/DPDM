@@ -37,6 +37,7 @@ from ._core import (  # noqa: F401
     robertson,
     run as _run,
     run_ensemble,
+    run_research,
     save_config,
     set_backend,
     solve,

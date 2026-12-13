@@ -16,6 +16,7 @@
 #include <vector>
 
 #include "dpd/dust/diffusion.hpp"
+#include "dpd/research/experiments.hpp"
 #include "dpd/dust/io.hpp"
 #include "dpd/dust/traps.hpp"
 #include "dpd/dust/run.hpp"
@@ -34,6 +35,7 @@ int usage() {
                  "  dustppd diffuse <config.toml> [--r R_au] [--a A_cm] [--alpha ALPHA] [--paths N] [--seed S]\n"
                  "                  [-o z_final.csv] [--set ...]\n"
                  "  dustppd show-config <config.toml> [--set section.key=value]...\n"
+                 "  dustppd research <experiment.toml> -o <new-results-directory>\n"
                  "  dustppd info\n";
     return 2;
 }
@@ -116,6 +118,12 @@ int main(int argc, char** argv) {
             else if (a == "--paths") paths = std::stoul(next());
             else if (a == "--seed") seed = std::stoull(next());
             else throw std::invalid_argument("unknown argument '" + a + "'");
+        }
+        if (cmd == "research") {
+            if (out_csv.empty() || !overrides.empty()) throw std::invalid_argument("research requires -o new-directory; edit experiment TOML for parameters");
+            research::run_experiment(cfg_path,out_csv);
+            std::cout << "Research results: " << out_csv << "\n";
+            return 0;
         }
         const dust::RunConfig cfg = dust::load_config(cfg_path, overrides);
 

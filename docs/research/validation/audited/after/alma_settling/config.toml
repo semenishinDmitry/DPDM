@@ -1,0 +1,10 @@
+[experiment]
+module = "settling"
+[parameters]
+r_au = 100.0
+a_cm = 0.01
+rho1_gcc = 2.5e-10
+cells = 201
+paths = 4000
+seed = 17
+dt_relax = 0.01

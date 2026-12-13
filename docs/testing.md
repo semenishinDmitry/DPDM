@@ -70,3 +70,15 @@ serial/parallel equality test).
 - Scalar-only (`DPD_ENABLE_SIMD=OFF`): 65/65 passed.
 - pytest (installed wheel, Python 3.9): 16/16 passed, including the GUI smoke tests.
 - AVX2 kernels: compiled only in the x86 CI jobs; **not executed locally** (ARM host).
+
+## Reduced research verification
+
+`test_research.cpp` adds analytical dipole, conservative population balance,
+chemistry neutrality, conductivity limits, Fourier diffusion, finite-volume
+settling, SDE cross-comparison, snapshot interpolation and drag-convergence checks.
+The `[research]` tag selects these tests. All five configured reference experiments
+are also CTest integration cases and run in the existing CPU CI matrix. Their
+result directories are unique per invocation; tests verify overwrite rejection.
+Python installed-package tests exercise the shared `run_research` API and schema.
+See `docs/research/REPORT.md` for actual local outcomes, rather than inferring
+scientific accuracy from compilation.

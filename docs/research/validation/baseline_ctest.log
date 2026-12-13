@@ -1,0 +1,224 @@
+Test project /Users/dmitrijsemenisin/Documents/dust_in_PPD/build-research-cpu
+        Start 104: research_alma_settling
+        Start  81: vertical dust diffusion reaches the exact zero-flux stationary state
+        Start  23: BDF: tight tolerance at large |t| does not collapse the step size
+        Start  22: BDF: stiff Van der Pol (mu = 1000) converges to the reference
+  1/107 Test  #22: BDF: stiff Van der Pol (mu = 1000) converges to the reference .........................   Passed    1.15 sec
+        Start 101: cli_reference_case
+  2/107 Test #101: cli_reference_case ....................................................................   Passed    0.12 sec
+        Start  79: GBM: strong orders 1/2 (Euler-Maruyama) and 1 (Milstein)
+  3/107 Test  #79: GBM: strong orders 1/2 (Euler-Maruyama) and 1 (Milstein) ..............................   Passed    0.38 sec
+        Start  77: Ornstein-Uhlenbeck: stationary variances of the discrete schemes are exact
+  4/107 Test  #23: BDF: tight tolerance at large |t| does not collapse the step size .....................   Passed    2.10 sec
+        Start 102: cli_bad_config
+  5/107 Test #102: cli_bad_config ........................................................................   Passed    0.01 sec
+        Start  29: auto: stiff benchmarks are detected and solved
+  6/107 Test  #77: Ornstein-Uhlenbeck: stationary variances of the discrete schemes are exact ............   Passed    0.54 sec
+        Start  99: transient finite volume settling agrees with independently sampled SDE
+  7/107 Test  #99: transient finite volume settling agrees with independently sampled SDE ................   Passed    0.38 sec
+        Start 100: alloc_audit
+  8/107 Test #100: alloc_audit ...........................................................................   Passed    0.05 sec
+        Start 103: research_magnetic_traps
+  9/107 Test #103: research_magnetic_traps ...............................................................   Passed    0.03 sec
+        Start  52: solver methods agree on the dust model (auto, BDF, DOPRI5)
+ 10/107 Test  #29: auto: stiff benchmarks are detected and solved ........................................   Passed    0.60 sec
+        Start 106: research_mhd_ensembles
+ 11/107 Test #106: research_mhd_ensembles ................................................................   Passed    0.08 sec
+        Start  51: cross-check against the independent SciPy implementation
+ 12/107 Test  #51: cross-check against the independent SciPy implementation ..............................   Passed    0.07 sec
+        Start  78: Ornstein-Uhlenbeck: transient mean and variance converge with dt
+ 13/107 Test  #78: Ornstein-Uhlenbeck: transient mean and variance converge with dt ......................   Passed    0.11 sec
+        Start  27: auto: switches once to BDF on a stiff linear system and stays accurate
+ 14/107 Test  #52: solver methods agree on the dust model (auto, BDF, DOPRI5) ............................   Passed    0.40 sec
+        Start  82: stationary solution: Dubrulle limit for constant St, deviation when St grows with z
+ 15/107 Test  #27: auto: switches once to BDF on a stiff linear system and stays accurate ................   Passed    0.10 sec
+        Start 105: research_dipole_coagulation
+ 16/107 Test #105: research_dipole_coagulation ...........................................................   Passed    0.02 sec
+        Start  85: fixed pivot coagulation conserves mass and constant kernel number law
+ 17/107 Test  #82: stationary solution: Dubrulle limit for constant St, deviation when St grows with z ...   Passed    0.08 sec
+        Start  57: Table 2: radial drift times (analytic disk, no coagulation)
+ 18/107 Test  #85: fixed pivot coagulation conserves mass and constant kernel number law .................   Passed    0.06 sec
+        Start  86: coagulation time and mass grid refinement converge to constant kernel distribution
+ 19/107 Test  #57: Table 2: radial drift times (analytic disk, no coagulation) ...........................   Passed    0.06 sec
+        Start  90: finite volume settling independently agrees with stationary quadrature
+ 20/107 Test  #86: coagulation time and mass grid refinement converge to constant kernel distribution ....   Passed    0.06 sec
+        Start  24: BDF: Newton-Krylov (GMRES) agrees with dense LU on a large stiff system
+ 21/107 Test  #90: finite volume settling independently agrees with stationary quadrature ................   Passed    0.03 sec
+        Start  34: a steady state with sub-ulp noise is not a failure
+ 22/107 Test  #24: BDF: Newton-Krylov (GMRES) agrees with dense LU on a large stiff system ...............   Passed    0.04 sec
+        Start  56: Table 1: sedimentation times (analytic disk)
+ 23/107 Test  #34: a steady state with sub-ulp noise is not a failure ....................................   Passed    0.03 sec
+        Start  76: RNG: standard normal moments and stream independence
+ 24/107 Test  #76: RNG: standard normal moments and stream independence ..................................   Passed    0.02 sec
+        Start  53: ensemble runs equal serial runs
+ 25/107 Test  #56: Table 1: sedimentation times (analytic disk) ..........................................   Passed    0.03 sec
+        Start  17: compensated summation removes round-off accumulation over 1e6 steps
+ 26/107 Test  #53: ensemble runs equal serial runs .......................................................   Passed    0.03 sec
+        Start  59: Sec. 3.5.2 / Fig. 12: growth from 10 au with coagulation
+ 27/107 Test  #17: compensated summation removes round-off accumulation over 1e6 steps ...................   Passed    0.02 sec
+        Start  33: lost increments: carried by DOPRI5, an error for BDF only when they matter
+ 28/107 Test  #81: vertical dust diffusion reaches the exact zero-flux stationary state ..................   Passed    3.33 sec
+        Start 107: research_dust_ionization
+ 29/107 Test  #59: Sec. 3.5.2 / Fig. 12: growth from 10 au with coagulation ..............................   Passed    0.02 sec
+        Start  58: Table 4: drift times with coagulation (radial drift only, as in jord++)
+ 30/107 Test  #33: lost increments: carried by DOPRI5, an error for BDF only when they matter ............   Passed    0.02 sec
+        Start  60: Sec. 3.4 / Fig. 7: 1 m body from 100 au (reference case)
+ 31/107 Test #107: research_dust_ionization ..............................................................   Passed    0.01 sec
+        Start  50: tabulated beta: constant table reproduces the analytic disk; extrapolation flagged
+ 32/107 Test  #60: Sec. 3.4 / Fig. 7: 1 m body from 100 au (reference case) ..............................   Passed    0.01 sec
+        Start  80: SDE ensembles are bitwise independent of the thread count
+ 33/107 Test  #50: tabulated beta: constant table reproduces the analytic disk; extrapolation flagged ....   Passed    0.01 sec
+        Start  46: stationary radial drift of a tightly coupled grain matches the analytic law
+ 34/107 Test  #58: Table 4: drift times with coagulation (radial drift only, as in jord++) ...............   Passed    0.01 sec
+        Start  38: non-terminal events with direction filtering
+ 35/107 Test  #38: non-terminal events with direction filtering ..........................................   Passed    0.00 sec
+        Start  21: BDF: Robertson kinetics vs high-accuracy reference
+ 36/107 Test  #21: BDF: Robertson kinetics vs high-accuracy reference ....................................   Passed    0.00 sec
+        Start  98: cubic imported pressure and drift refinement preserve physical extrema
+ 37/107 Test  #46: stationary radial drift of a tightly coupled grain matches the analytic law ...........   Passed    0.01 sec
+        Start  69: minimum trapped size separates trapped and passing grains
+ 38/107 Test  #80: SDE ensembles are bitwise independent of the thread count .............................   Passed    0.01 sec
+        Start  49: physical constraints along a 2D trajectory
+ 39/107 Test  #98: cubic imported pressure and drift refinement preserve physical extrema ................   Passed    0.00 sec
+        Start   7: GMRES right preconditioning reduces iterations
+ 40/107 Test  #69: minimum trapped size separates trapped and passing grains .............................   Passed    0.00 sec
+        Start  26: BDF: higher maximum order reduces work on smooth problems
+ 41/107 Test  #49: physical constraints along a 2D trajectory ............................................   Passed    0.01 sec
+        Start  13: DOPRI5: harmonic oscillator phase and energy over many periods
+ 42/107 Test   #7: GMRES right preconditioning reduces iterations ........................................   Passed    0.00 sec
+        Start   4: dense LU solves well-conditioned systems
+ 43/107 Test   #4: dense LU solves well-conditioned systems ..............................................   Passed    0.00 sec
+        Start  70: tabulated profile reproduces the self-consistent disk (beta via Eq. 16)
+ 44/107 Test  #26: BDF: higher maximum order reduces work on smooth problems .............................   Passed    0.00 sec
+        Start  16: solution decaying to (nearly) zero keeps relative accuracy while above atol
+ 45/107 Test  #13: DOPRI5: harmonic oscillator phase and energy over many periods ........................   Passed    0.00 sec
+        Start   1: every available backend agrees with the scalar reference
+ 46/107 Test  #16: solution decaying to (nearly) zero keeps relative accuracy while above atol ...........   Passed    0.00 sec
+        Start  96: observational upper limits remain bounds and propagate model uncertainty
+ 47/107 Test   #1: every available backend agrees with the scalar reference ..............................   Passed    0.00 sec
+        Start  25: BDF: Newton-Krylov with finite-difference JVP
+ 48/107 Test  #70: tabulated profile reproduces the self-consistent disk (beta via Eq. 16) ...............   Passed    0.00 sec
+        Start   8: GMRES handles a zero right-hand side and reports non-convergence
+ 49/107 Test  #96: observational upper limits remain bounds and propagate model uncertainty ..............   Passed    0.00 sec
+        Start  91: Cartesian snapshots interpolate affine space and time and reject invalid domains
+ 50/107 Test   #8: GMRES handles a zero right-hand side and reports non-convergence ......................   Passed    0.00 sec
+        Start  12: RK4: global error has order 4
+ 51/107 Test  #91: Cartesian snapshots interpolate affine space and time and reject invalid domains ......   Passed    0.00 sec
+        Start  71: OML surface potential solves the current balance
+ 52/107 Test  #25: BDF: Newton-Krylov with finite-difference JVP .........................................   Passed    0.00 sec
+        Start  92: ensemble exact drag relaxation and active plus boundary mass budget
+ 53/107 Test  #12: RK4: global error has order 4 .........................................................   Passed    0.00 sec
+        Start  89: periodic Ohmic diffusion converges to Fourier decay and dissipates energy
+ 54/107 Test  #71: OML surface potential solves the current balance ......................................   Passed    0.00 sec
+        Start  48: coagulation: radius grows monotonically; Y_d = 0 disables growth
+ 55/107 Test  #92: ensemble exact drag relaxation and active plus boundary mass budget ...................   Passed    0.00 sec
+        Start  10: DOPRI5: exponential decay and growth within tolerance
+ 56/107 Test  #89: periodic Ohmic diffusion converges to Fourier decay and dissipates energy .............   Passed    0.00 sec
+        Start  20: BDF: linear stiff system with known eigenvalues
+ 57/107 Test  #48: coagulation: radius grows monotonically; Y_d = 0 disables growth ......................   Passed    0.00 sec
+ 58/107 Test  #10: DOPRI5: exponential decay and growth within tolerance .................................   Passed    0.00 sec
+        Start   6: GMRES converges to the direct solution
+        Start  18: a deliberately overlarge initial step is rejected and recovered
+ 59/107 Test  #20: BDF: linear stiff system with known eigenvalues .......................................   Passed    0.03 sec
+ 60/107 Test   #6: GMRES converges to the direct solution ................................................   Passed    0.03 sec
+ 61/107 Test  #18: a deliberately overlarge initial step is rejected and recovered .......................   Passed    0.02 sec
+        Start   3: backend selection
+        Start  88: conductivity tensor has analytic Ohmic and Hall limits
+        Start  84: material limits and central magnetic focusing
+ 62/107 Test   #3: backend selection .....................................................................   Passed    0.01 sec
+        Start  37: terminal event located to near machine precision
+ 63/107 Test  #88: conductivity tensor has analytic Ohmic and Hall limits ................................   Passed    0.01 sec
+ 64/107 Test  #84: material limits and central magnetic focusing .........................................   Passed    0.01 sec
+        Start  95: snapshot and particle time refinements converge to driven drag reference
+        Start  75: Lorentz force vanishes without charge or field; small Hall parameter changes little
+ 65/107 Test  #37: terminal event located to near machine precision ......................................   Passed    0.00 sec
+        Start  15: components of very different magnitude with per-component atol
+ 66/107 Test  #95: snapshot and particle time refinements converge to driven drag reference ..............   Passed    0.00 sec
+        Start  93: CSV profile ingestion validates schema physical values and explicit boundaries
+ 67/107 Test  #75: Lorentz force vanishes without charge or field; small Hall parameter changes little ...   Passed    0.00 sec
+        Start  19: BDF: exponential decay accuracy improves with tolerance
+ 68/107 Test  #15: components of very different magnitude with per-component atol ........................   Passed    0.00 sec
+        Start  31: finite-time blow-up is reported as step-size underflow
+ 69/107 Test  #93: CSV profile ingestion validates schema physical values and explicit boundaries ........   Passed    0.01 sec
+        Start  94: induced external energy has half factor and derivative equals minus moment
+ 70/107 Test  #19: BDF: exponential decay accuracy improves with tolerance ...............................   Passed    0.01 sec
+        Start  44: RHS at the initial state matches hand-evaluated Eqs. (11)
+ 71/107 Test  #31: finite-time blow-up is reported as step-size underflow ................................   Passed    0.01 sec
+        Start  97: PCHIP preserves monotonicity and returns consistent derivatives
+ 72/107 Test  #94: induced external energy has half factor and derivative equals minus moment ............   Passed    0.01 sec
+        Start  87: depleted mean charge chemistry balances ions electrons and grain currents
+ 73/107 Test  #44: RHS at the initial state matches hand-evaluated Eqs. (11) .............................   Passed    0.01 sec
+        Start  54: analytic sedimentation solutions of Sec. 3.2.1 (constant tau_s)
+ 74/107 Test  #97: PCHIP preserves monotonicity and returns consistent derivatives .......................   Passed    0.01 sec
+ 75/107 Test  #87: depleted mean charge chemistry balances ions electrons and grain currents .............   Passed    0.01 sec
+        Start  64: beta table loading
+        Start   9: finite-difference Jacobian and JVP match analytic derivatives
+ 76/107 Test  #54: analytic sedimentation solutions of Sec. 3.2.1 (constant tau_s) .......................   Passed    0.01 sec
+        Start  42: drag law switch is continuous at a / lambda = 3/2
+ 77/107 Test  #64: beta table loading ....................................................................   Passed    0.01 sec
+ 78/107 Test   #9: finite-difference Jacobian and JVP match analytic derivatives .........................   Passed    0.00 sec
+        Start  68: trap radius from the stationary drift equals the ODE equilibrium
+        Start  28: auto: no switching on non-stiff problems
+ 79/107 Test  #42: drag law switch is continuous at a / lambda = 3/2 .....................................   Passed    0.01 sec
+        Start  62: overrides, unknown keys and invalid values
+ 80/107 Test  #68: trap radius from the stationary drift equals the ODE equilibrium ......................   Passed    0.01 sec
+        Start  63: to_toml round trip
+ 81/107 Test  #28: auto: no switching on non-stiff problems ..............................................   Passed    0.01 sec
+        Start  65: self-consistent beta_K from Eq. (16) without perturbation or field
+ 82/107 Test  #62: overrides, unknown keys and invalid values ............................................   Passed    0.01 sec
+        Start  47: no headwind (beta = 0): micron grains drift with the gas (analytic time)
+ 83/107 Test  #63: to_toml round trip ....................................................................   Passed    0.01 sec
+ 84/107 Test  #65: self-consistent beta_K from Eq. (16) without perturbation or field ....................   Passed    0.01 sec
+        Start  73: charge number and Hall parameter diagnostics
+        Start  30: auto: explicit failure falls back to BDF once
+ 85/107 Test  #47: no headwind (beta = 0): micron grains drift with the gas (analytic time) ..............   Passed    0.01 sec
+        Start  83: CGS permanent dipoles have signed energies forces and torques
+ 86/107 Test  #73: charge number and Hall parameter diagnostics ..........................................   Passed    0.01 sec
+        Start  14: DOPRI5: dense output is accurate between steps
+ 87/107 Test  #30: auto: explicit failure falls back to BDF once .........................................   Passed    0.01 sec
+ 88/107 Test  #83: CGS permanent dipoles have signed energies forces and torques .........................   Passed    0.00 sec
+        Start  55: analytic Jacobian matches central finite differences
+        Start  36: max_steps, cancellation and invalid input
+ 89/107 Test  #14: DOPRI5: dense output is accurate between steps ........................................   Passed    0.00 sec
+        Start   5: dense LU rejects singular and non-finite matrices
+ 90/107 Test  #55: analytic Jacobian matches central finite differences ..................................   Passed    0.00 sec
+        Start  11: DOPRI5: local error has order 5 (error ~ h^6)
+ 91/107 Test  #36: max_steps, cancellation and invalid input .............................................   Passed    0.00 sec
+ 92/107 Test   #5: dense LU rejects singular and non-finite matrices .....................................   Passed    0.00 sec
+        Start  40: disk: H from the power law is consistent with H = c_T / Omega_K
+        Start  66: magnetic tension adds r Bz Br / (4 pi Sigma v_K^2) to beta_K
+ 93/107 Test  #11: DOPRI5: local error has order 5 (error ~ h^6) .........................................   Passed    0.01 sec
+ 94/107 Test  #40: disk: H from the power law is consistent with H = c_T / Omega_K .......................   Passed    0.00 sec
+        Start  35: step underflow when |t| is so large that the needed h is unrepresentable
+        Start  41: stopping time reproduces Eq. (3) and Eq. (20)
+ 95/107 Test  #66: magnetic tension adds r Bz Br / (4 pi Sigma v_K^2) to beta_K ..........................   Passed    0.01 sec
+        Start  43: code units: t0 = au / sqrt(G Msun / au) ~= 1/(2 pi) yr
+ 96/107 Test  #35: step underflow when |t| is so large that the needed h is unrepresentable ..............   Passed    0.01 sec
+        Start  32: NaN from the RHS is never propagated into accepted states
+ 97/107 Test  #41: stopping time reproduces Eq. (3) and Eq. (20) .........................................   Passed    0.01 sec
+        Start  67: dead-zone inner edge: zero head wind at the pressure maximum
+ 98/107 Test  #43: code units: t0 = au / sqrt(G Msun / au) ~= 1/(2 pi) yr ................................   Passed    0.01 sec
+        Start   2: wrms_err implements the documented scaled norm
+ 99/107 Test  #32: NaN from the RHS is never propagated into accepted states .............................   Passed    0.01 sec
+        Start  61: reference configuration parses with the paper's parameters
+100/107 Test  #67: dead-zone inner edge: zero head wind at the pressure maximum ..........................   Passed    0.00 sec
+        Start  39: disk: analytic profiles reproduce Eqs. (12)-(13) and the u_r, H laws
+101/107 Test   #2: wrms_err implements the documented scaled norm ........................................   Passed    0.00 sec
+        Start  72: Lorentz force does no work in the gas frame
+102/107 Test  #61: reference configuration parses with the paper's parameters ............................   Passed    0.00 sec
+        Start  74: analytic Jacobian with Lorentz force matches finite differences
+103/107 Test  #39: disk: analytic profiles reproduce Eqs. (12)-(13) and the u_r, H laws ..................   Passed    0.00 sec
+        Start  45: model switches: sedimentation and coagulation off
+104/107 Test  #72: Lorentz force does no work in the gas frame ...........................................   Passed    0.00 sec
+105/107 Test  #74: analytic Jacobian with Lorentz force matches finite differences .......................   Passed    0.00 sec
+106/107 Test  #45: model switches: sedimentation and coagulation off .....................................   Passed    0.00 sec
+107/107 Test #104: research_alma_settling ................................................................   Passed    6.17 sec
+
+100% tests passed, 0 tests failed out of 107
+
+Label Time Summary:
+integration    =   6.44 sec*proc (7 tests)
+research       =   6.32 sec*proc (5 tests)
+unit           =  10.15 sec*proc (100 tests)
+
+Total Test time (real) =   6.18 sec

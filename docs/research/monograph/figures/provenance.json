@@ -1,0 +1,17 @@
+{
+  "processes": "Авторская схема реализованных и отсутствующих связей; src/research/*.cpp",
+  "disk_geometry": "Авторская схема цилиндрической геометрии; не масштабная модель",
+  "dipoles": "Аналитический знак энергии постоянных точечных диполей",
+  "settling_diagram": "Аналитическая схема постоянного St=0.001 и alpha_D=0.0001; не наблюдательные данные",
+  "pivot_diagram": "Алгебраический fixed-pivot пример: сохранение массы и числа продуктов на одно слияние",
+  "pair_paths": "/Users/dmitrijsemenisin/Documents/dust_in_PPD/docs/research/validation/audited/pair_paths.csv",
+  "traps": "/Users/dmitrijsemenisin/Documents/dust_in_PPD/docs/research/validation/final_examples/magnetic_traps/diagnostics.csv",
+  "growth": "/Users/dmitrijsemenisin/Documents/dust_in_PPD/docs/research/validation/final_examples/dipole_coagulation/diagnostics.csv",
+  "alma": "/Users/dmitrijsemenisin/Documents/dust_in_PPD/docs/research/validation/irradiated_settling/diagnostics.csv",
+  "ensemble": "/Users/dmitrijsemenisin/Documents/dust_in_PPD/docs/research/validation/final_examples/mhd_ensembles/diagnostics.csv",
+  "feedback": "/Users/dmitrijsemenisin/Documents/dust_in_PPD/docs/research/validation/final_examples/dust_ionization/diagnostics.csv",
+  "settling_convergence": "/Users/dmitrijsemenisin/Documents/dust_in_PPD/docs/research/validation/audited/settling_convergence.csv",
+  "transport_convergence": "/Users/dmitrijsemenisin/Documents/dust_in_PPD/docs/research/validation/audited/transport_convergence.csv",
+  "coagulation_convergence": "/Users/dmitrijsemenisin/Documents/dust_in_PPD/docs/research/validation/audited/coagulation_convergence.csv",
+  "feedback_convergence": "/Users/dmitrijsemenisin/Documents/dust_in_PPD/docs/research/validation/audited/feedback_convergence.csv"
+}

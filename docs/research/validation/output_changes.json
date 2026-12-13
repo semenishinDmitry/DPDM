@@ -1,0 +1,54 @@
+{
+  "max_absolute_snapshot_position_change_cm": 0.0001220703125,
+  "max_absolute_sde_mean_height_change_au": 1.354472090042691e-14,
+  "new_to_old_sampling_SE_range": [
+    0.5180102626173325,
+    0.6264337926373462
+  ],
+  "max_relative_change_electron_cm3": 0.0,
+  "max_relative_change_eta_O_cm2_s": 0.0,
+  "max_relative_change_eta_H_cm2_s": 4.440892098500626e-16,
+  "max_relative_change_eta_A_cm2_s": 3.9968028886505635e-15,
+  "max_relative_change_B_rms_G": 0.0,
+  "irradiated_nominal": [
+    {
+      "alpha_diffusion": "1.0000000000000001e-05",
+      "a_cm": "0.01",
+      "gas_density_factor": "1",
+      "T_gas_K": "19.999999999999996",
+      "H_g_au": "8.9949906801317194",
+      "H_exact_au": "0.13085288098255676",
+      "H_fv_au": "0.13085289044060533",
+      "H_sde_au": "0.13121164881953837",
+      "sde_sigma_au": "0.00092150560313914451",
+      "published_upper_au": "0.5",
+      "bound_compatibility": "1"
+    },
+    {
+      "alpha_diffusion": "0.0001",
+      "a_cm": "0.01",
+      "gas_density_factor": "1",
+      "T_gas_K": "19.999999999999996",
+      "H_g_au": "8.9949906801317194",
+      "H_exact_au": "0.41281194999113557",
+      "H_fv_au": "0.41281221687874475",
+      "H_sde_au": "0.41229653638419744",
+      "sde_sigma_au": "0.0028875132486861632",
+      "published_upper_au": "0.5",
+      "bound_compatibility": "1"
+    },
+    {
+      "alpha_diffusion": "0.001",
+      "a_cm": "0.01",
+      "gas_density_factor": "1",
+      "T_gas_K": "19.999999999999996",
+      "H_g_au": "8.9949906801317194",
+      "H_exact_au": "1.2763039423443678",
+      "H_fv_au": "1.2763115476916835",
+      "H_sde_au": "1.2765473118845514",
+      "sde_sigma_au": "0.0087309678703821839",
+      "published_upper_au": "0.5",
+      "bound_compatibility": "0"
+    }
+  ]
+}

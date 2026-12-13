@@ -1,0 +1,22 @@
+ M .gitignore
+ M CMakeLists.txt
+ M README.md
+ M apps/dustppd_cli.cpp
+ M docs/architecture.md
+ M docs/testing.md
+ M include/dpd/dust/disk.hpp
+ M python/bindings.cpp
+ M python/dustppd/__init__.py
+ M src/dust/config.cpp
+ M src/dust/disk.cpp
+ M src/dust/traps.cpp
+ M tests/cpp/CMakeLists.txt
+?? configs/research/
+?? docs/research/
+?? include/dpd/numerics/
+?? include/dpd/research/
+?? scripts/research/
+?? src/research/
+?? tests/cpp/test_research.cpp
+?? tests/python/test_research.py
+?? tests/research_example.cmake

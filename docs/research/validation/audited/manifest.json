@@ -1,0 +1,179 @@
+{
+  "reference_solver": "SciPy 1.13.1",
+  "git_revision": "dd3d51b61ddfcd150151edd419130734449394e8",
+  "commands": [
+    {
+      "argv": [
+        "/Users/dmitrijsemenisin/Documents/dust_in_PPD/build/dustppd",
+        "research",
+        "/Users/dmitrijsemenisin/Documents/dust_in_PPD/configs/research/magnetic_traps.toml",
+        "-o",
+        "/Users/dmitrijsemenisin/Documents/dust_in_PPD/docs/research/validation/audited/before/magnetic_traps"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/Users/dmitrijsemenisin/Documents/dust_in_PPD/build/dustppd",
+        "research",
+        "/Users/dmitrijsemenisin/Documents/dust_in_PPD/configs/research/alma_settling.toml",
+        "-o",
+        "/Users/dmitrijsemenisin/Documents/dust_in_PPD/docs/research/validation/audited/before/alma_settling"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/Users/dmitrijsemenisin/Documents/dust_in_PPD/build/dustppd",
+        "research",
+        "/Users/dmitrijsemenisin/Documents/dust_in_PPD/configs/research/dipole_coagulation.toml",
+        "-o",
+        "/Users/dmitrijsemenisin/Documents/dust_in_PPD/docs/research/validation/audited/before/dipole_coagulation"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/Users/dmitrijsemenisin/Documents/dust_in_PPD/build/dustppd",
+        "research",
+        "/Users/dmitrijsemenisin/Documents/dust_in_PPD/configs/research/mhd_ensembles.toml",
+        "-o",
+        "/Users/dmitrijsemenisin/Documents/dust_in_PPD/docs/research/validation/audited/before/mhd_ensembles"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/Users/dmitrijsemenisin/Documents/dust_in_PPD/build/dustppd",
+        "research",
+        "/Users/dmitrijsemenisin/Documents/dust_in_PPD/configs/research/dust_ionization.toml",
+        "-o",
+        "/Users/dmitrijsemenisin/Documents/dust_in_PPD/docs/research/validation/audited/before/dust_ionization"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/Users/dmitrijsemenisin/Documents/dust_in_PPD/build-research-cpu/dustppd",
+        "research",
+        "/Users/dmitrijsemenisin/Documents/dust_in_PPD/configs/research/magnetic_traps.toml",
+        "-o",
+        "/Users/dmitrijsemenisin/Documents/dust_in_PPD/docs/research/validation/audited/after/magnetic_traps"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/Users/dmitrijsemenisin/Documents/dust_in_PPD/build-research-cpu/dustppd",
+        "research",
+        "/Users/dmitrijsemenisin/Documents/dust_in_PPD/configs/research/alma_settling.toml",
+        "-o",
+        "/Users/dmitrijsemenisin/Documents/dust_in_PPD/docs/research/validation/audited/after/alma_settling"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/Users/dmitrijsemenisin/Documents/dust_in_PPD/build-research-cpu/dustppd",
+        "research",
+        "/Users/dmitrijsemenisin/Documents/dust_in_PPD/configs/research/dipole_coagulation.toml",
+        "-o",
+        "/Users/dmitrijsemenisin/Documents/dust_in_PPD/docs/research/validation/audited/after/dipole_coagulation"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/Users/dmitrijsemenisin/Documents/dust_in_PPD/build-research-cpu/dustppd",
+        "research",
+        "/Users/dmitrijsemenisin/Documents/dust_in_PPD/configs/research/mhd_ensembles.toml",
+        "-o",
+        "/Users/dmitrijsemenisin/Documents/dust_in_PPD/docs/research/validation/audited/after/mhd_ensembles"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/Users/dmitrijsemenisin/Documents/dust_in_PPD/build-research-cpu/dustppd",
+        "research",
+        "/Users/dmitrijsemenisin/Documents/dust_in_PPD/configs/research/dust_ionization.toml",
+        "-o",
+        "/Users/dmitrijsemenisin/Documents/dust_in_PPD/docs/research/validation/audited/after/dust_ionization"
+      ],
+      "returncode": 0
+    }
+  ],
+  "before_binary_sha256": "af92490cd39c6eccfdce24ce6c1c2efb1a58036378bb59e75513651aba1478b5",
+  "after_binary_sha256": "673521011ae445685d14d701aa7ca2c8821cb94ac10ee41d699bbbbeacfd4e7a",
+  "replay_summaries": {
+    "before": {
+      "magnetic_traps": {
+        "status": "success",
+        "capture_fraction_grid": 0.3333333333333333,
+        "stable_equilibria": 5,
+        "wall_time_s": 0.010147292
+      },
+      "alma_settling": {
+        "status": "success",
+        "max_fv_mass_error": 1.7541523789077473e-13,
+        "wall_time_s": 4.276420834
+      },
+      "dipole_coagulation": {
+        "status": "success",
+        "max_relative_mass_error": 3.3306690738754696e-15,
+        "wall_time_s": 0.004834583
+      },
+      "mhd_ensembles": {
+        "status": "success",
+        "active_mass_g": 300,
+        "escaped_mass_g": 0,
+        "relative_mass_error": 0,
+        "wall_time_s": 0.057977625
+      },
+      "dust_ionization": {
+        "status": "success",
+        "discrete_charge_required": 0,
+        "final_B_rms_G": 0.005786427577521626,
+        "final_electron_cm3": 0.7570442620191595,
+        "wall_time_s": 0.003013167
+      }
+    },
+    "after": {
+      "magnetic_traps": {
+        "status": "success",
+        "capture_fraction_grid": 0.3333333333333333,
+        "stable_equilibria": 5,
+        "wall_time_s": 0.010440084
+      },
+      "alma_settling": {
+        "status": "success",
+        "max_fv_mass_error": 1.7541523789077473e-13,
+        "wall_time_s": 4.483287333
+      },
+      "dipole_coagulation": {
+        "status": "success",
+        "max_relative_mass_error": 3.3306690738754696e-15,
+        "wall_time_s": 0.004929209
+      },
+      "mhd_ensembles": {
+        "status": "success",
+        "active_mass_g": 300,
+        "escaped_mass_g": 0,
+        "relative_mass_error": 0,
+        "wall_time_s": 0.060178375
+      },
+      "dust_ionization": {
+        "status": "success",
+        "discrete_charge_required": 0,
+        "final_B_rms_G": 0.005786427577521626,
+        "final_electron_cm3": 0.7570442620191595,
+        "wall_time_s": 0.003370334
+      }
+    }
+  },
+  "convergence_summary": {
+    "pair_cases": 12,
+    "max_pair_energy_error": 3.001034420968552e-09,
+    "max_chemistry_species_error": 1.1102230246251565e-15
+  }
+}

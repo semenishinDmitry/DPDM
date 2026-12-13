@@ -1,0 +1,19 @@
+[experiment]
+module = "feedback"
+[parameters]
+# Large enough grains for the thermal mean-charge approximation (|Z| >> 1).
+neutral_cm3 = 1e12
+temperature_K = 100.0
+ionization_s = 1e-17
+a_cm = 1e-3
+solid_density_gcc = 3.0
+dust_density_gcc = 1e-12
+bins = 50
+bin_ratio = 1.5
+speed_cms = 10.0
+field_G = 0.01
+length_cm = 3e13
+magnetic_fraction = 0.1
+cells = 64
+duration_s = 1e9
+outputs = 160

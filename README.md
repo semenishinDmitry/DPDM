@@ -192,6 +192,28 @@ Link `dpd::ode` (core) and `dpd::dust` (model). See `docs/architecture.md`.
 | `docs/science_extensions.md` | dust traps with a fossil field, stochastic turbulent mixing, charged grains |
 | `docs/gpu.md` | experimental Metal/CUDA ensemble benchmark and conclusions |
 
+## Reduced research workflows
+
+Five CPU research examples extend the existing code in place: validated profile
+import and trap trajectories, conservative settling with an ALMA inferred-height
+bound, magnetic dipoles and size-resolved coagulation, Cartesian snapshot dust
+transport, and mean-charge chemistry coupled to reduced Ohmic diffusion.
+
+```bash
+./build/dustppd research configs/research/dust_ionization.toml -o results/feedback
+python scripts/research/plot.py results/feedback
+# Run all five and archive exact source inputs and checksums:
+python scripts/research/run_all.py results/research --exe build/dustppd --plot
+```
+
+Every run requires a new directory. Python also exposes
+`dustppd.run_research(config_path, output_directory)` (GIL released). Equations,
+units, all five commands, verification and physical limits are in
+[research models](docs/research/models.md); measured results and per-module status
+are in the [implementation report](docs/research/REPORT.md).
+These are reduced, exploratory calculations: no complete MHD, image fitting,
+fragmentation or discrete-charge chemistry is claimed.
+
 ## Status and limitations
 
 Production: DOPRI5, BDF (1-5) with dense LU, auto switching explicit -> implicit,
@@ -204,8 +226,28 @@ grain charging and the Lorentz force of the fossil field.
 
 Not implemented: switching back implicit -> explicit, backward integration, DAEs,
 the Belmondo disk itself (no data; full profile tables can be loaded),
-fragmentation, turbulence, charged grains. Two model parameters are not given in the
+fragmentation, fully dynamical turbulence, discrete grain-charge states, and full
+gas–dust–MHD feedback. Vertical turbulent diffusion and OML charged grains are
+implemented as described above. Two model parameters are not given in the
 paper and were calibrated (`sigma_mol`, `settle_eps`; `docs/physics_model.md`).
 The AVX2 kernels are only compiled/tested in x86 CI, not on the development machine.
 
 License: MIT.
+
+## Independent scientific audit and Russian monograph
+
+The [scientific audit](docs/research/SCIENTIFIC_AUDIT.md) supersedes the historical
+implementation report. It records demonstrated defects, corrections, independent
+pair/chemistry references, convergence data and the remaining physical limitations.
+The main ALMA example uses a synthetic hydrostatic 20 K gas profile; the historical
+1.35 K outer-disk extrapolation remains available for reproduction only.
+
+[Russian physics and numerical-methods monograph](docs/research/DPDM_Physics_and_Numerical_Methods.pdf)
+contains all 16 chapters and appendices. Editable sources are in
+`docs/research/monograph/`. Rebuild and render-check with:
+
+```sh
+python -m pip install -r docs/research/monograph/requirements.txt
+python scripts/research/build_monograph.py
+python scripts/research/check_monograph.py
+```

@@ -1,6 +1,7 @@
 #include "dpd/dust/diffusion.hpp"
 
 #include <chrono>
+#include <algorithm>
 #include <cmath>
 #include <stdexcept>
 
@@ -12,9 +13,17 @@ VerticalDiffusion::VerticalDiffusion(const DustModel& model, double r_au, double
         throw std::invalid_argument("vertical diffusion: r, a and alpha_turb must be > 0");
     om_ = model.v_kepler(r_) / r_;
     H_ = model.disk().scale_height(r_);
+    T_=model.disk().temperature(r_);
+    rho0_=model.disk().rho_mid(r_);
 }
 
-double VerticalDiffusion::St(double z) const { return m_.drag(r_, z, a_).tau / m_.units().t0_s * om_; }
+DragState VerticalDiffusion::local_drag(double z) const {
+    // Radius, temperature and midplane structure are fixed in this local model.
+    // Drag uses only T/rho; avoid unrelated beta/pressure interpolation per path.
+    const double q=z/H_;
+    return m_.drag_at({T_,rho0_*std::exp(-0.5*q*q),H_,0,0},a_);
+}
+double VerticalDiffusion::St(double z) const { return local_drag(z).tau / m_.units().t0_s * om_; }
 
 double VerticalDiffusion::D(double z) const {
     const double s = St(z);
@@ -25,10 +34,11 @@ double VerticalDiffusion::settling_velocity(double z) const { return -om_ * St(z
 
 void VerticalDiffusion::drift(double, std::span<const double> y, std::span<double> f) const {
     const double z = y[0];
-    const double s = St(z);
+    const auto drag=local_drag(z);
+    const double s=drag.tau/m_.units().t0_s*om_;
     const double d = alpha_ * om_ * H_ * H_ / (1 + s * s);
     // dSt/dz = St * d ln tau/dz; Epstein: tau ~ 1/rho -> +z/H^2; Stokes: independent of rho
-    const bool stokes = m_.drag(r_, z, a_).stokes;
+    const bool stokes = drag.stokes;
     const double dln_st = stokes ? 0.0 : z / (H_ * H_);
     const double dD = d * (-2 * s * s / (1 + s * s)) * dln_st;
     f[0] = -om_ * s * z + dD + d * (-z / (H_ * H_));
@@ -70,7 +80,12 @@ std::vector<double> VerticalDiffusion::stationary_density(const std::vector<doub
 double VerticalDiffusion::stationary_Hd() const {
     // <z^2> = int z^2 p dz / int p dz over [0, 6H] (symmetric), Simpson with 4000 intervals
     const int n = 4000;
-    const double zmax = 6 * H_, h = zmax / n;
+    // St(z) is nondecreasing in this isothermal Gaussian model, hence the
+    // constant-midplane-St Gaussian is an upper envelope of the density.
+    // Resolve very thin layers rather than sampling only z=0 on a 6H grid.
+    const double s0=St(0);
+    const double width=H_*std::sqrt(alpha_/(alpha_+s0*(1+s0*s0)));
+    const double zmax = std::min(6*H_,10*width), h = zmax / n;
     double num = 0, den = 0;
     for (int i = 0; i <= n; ++i) {
         const double z = i * h;
@@ -88,6 +103,9 @@ double VerticalDiffusion::relaxation_time() const { return 1.0 / (om_ * (alpha_ 
 
 DiffusionRunResult run_vertical_diffusion(const DiskParams& disk, const GrainParams& grain,
                                           const DiffusionRunConfig& cfg, const std::atomic<bool>* cancel) {
+    if(cfg.n_out<1 || cfg.n_paths<2 || !(cfg.dt_relax>0) || !(cfg.t_end_relax>0) ||
+       !std::isfinite(cfg.dt_relax+cfg.t_end_relax+cfg.z_init_H))
+        throw std::invalid_argument("diffusion run needs outputs>=1, paths>=2 and positive finite times");
     const auto w0 = std::chrono::steady_clock::now();
     DiffusionRunResult out;
     GrainParams g = grain;
@@ -118,8 +136,7 @@ DiffusionRunResult run_vertical_diffusion(const DiskParams& disk, const GrainPar
     out.n_failed_paths = r.n_failed_paths;
     const double t0yr = model.units().t0_yr();
     const std::size_t K = o.t_out.size();
-    double acc = 0, acc4 = 0;
-    std::size_t cnt = 0;
+
     for (std::size_t k = 0; k < K; ++k) {
         double s2 = 0;
         std::size_t c = 0;
@@ -128,22 +145,26 @@ DiffusionRunResult run_vertical_diffusion(const DiskParams& disk, const GrainPar
             if (!std::isfinite(z)) continue;
             s2 += z * z;
             ++c;
-            if (k >= K - K / 5) {
-                acc += z * z;
-                acc4 += z * z * z * z;
-                ++cnt;
-            }
+
         }
         out.t_yr.push_back(o.t_out[k] * t0yr);
         out.z_rms_au.push_back(c ? std::sqrt(s2 / static_cast<double>(c)) : NAN);
     }
     for (std::size_t p = 0; p < r.n_paths; ++p) out.z_final_au.push_back(r.at(p, K - 1, 0));
-    if (cnt) {
-        const double m2 = acc / static_cast<double>(cnt), m4 = acc4 / static_cast<double>(cnt);
-        out.Hd_simulated_au = std::sqrt(m2);
-        // samples from consecutive outputs are correlated; use the number of paths only
-        const double var_m2 = (m4 - m2 * m2) / static_cast<double>(r.n_paths);
-        out.Hd_stat_error_au = 0.5 * std::sqrt(var_m2) / out.Hd_simulated_au;
+    // Each path is an independent sampling unit; saved times within one
+    // path are correlated. Estimate variance across path-averaged z^2.
+    const auto first=K-std::max<std::size_t>(1,K/5);
+    double mean=0,M2=0; std::size_t paths=0;
+    for(std::size_t p=0;p<r.n_paths;++p) {
+        double sample=0; bool finite=true;
+        for(std::size_t k=first;k<K;++k) { const double z=r.at(p,k,0); finite=finite&&std::isfinite(z); sample+=z*z; }
+        if(!finite) continue;
+        sample/=static_cast<double>(K-first); ++paths;
+        const double delta=sample-mean; mean+=delta/static_cast<double>(paths); M2+=delta*(sample-mean);
+    }
+    if(paths>1 && mean>0) {
+        out.Hd_simulated_au=std::sqrt(mean);
+        out.Hd_stat_error_au=std::sqrt(M2/(static_cast<double>(paths)*static_cast<double>(paths-1)))/(2*out.Hd_simulated_au);
     }
     out.wall_time_s = std::chrono::duration<double>(std::chrono::steady_clock::now() - w0).count();
     return out;

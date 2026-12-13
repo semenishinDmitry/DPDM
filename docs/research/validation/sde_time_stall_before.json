@@ -1,0 +1,5 @@
+{
+  "status": "timeout_before_correction",
+  "seconds": 0.5,
+  "reason": "SDE time t+dt equals t at large absolute t"
+}

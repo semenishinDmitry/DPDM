@@ -15,3 +15,10 @@ ref.json
 packaging/windows/icon.ico
 *.dmg
 *.AppImage
+
+# Reproducible outputs are generated from tracked research configurations.
+/results/
+
+# Keep scientific audit tables; compiled probes are local build artifacts.
+!docs/research/validation/**/*.csv
+docs/research/validation/**/audit_probe

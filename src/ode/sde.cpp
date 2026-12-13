@@ -124,10 +124,12 @@ bool step(const SdeSystem& s, SdeScheme scheme, Real t, std::span<Real> y, Real 
 
 bool simulate_path(const SdeSystem& sys, SdeScheme scheme, Real t0, std::span<Real> y, Real t_end, Real dt, Rng& rng,
                    std::span<Real> W) {
+    if(!(dt>0) || !std::isfinite(dt) || !std::isfinite(t0) || !std::isfinite(t_end) || t_end<t0) return false;
     Work w(sys.size());
     Real t = t0;
     while (t < t_end) {
         const Real h = std::min(dt, t_end - t);
+        if(!(t+h>t)) return false;
         if (!step(sys, scheme, t, y, h, rng, w, W)) return false;
         t = (t_end - t <= dt) ? t_end : t + h;
     }
@@ -145,11 +147,16 @@ SdeResult simulate(const SdeSystem& sys, Real t0, std::span<const Real> y0, cons
         res.message = "invalid input: need y0 of size n, dt > 0, n_paths > 0 and sorted t_out >= t0";
         return res;
     }
+    if(!std::isfinite(t0) || !std::isfinite(opt.dt) ||
+       !std::all_of(y0.begin(),y0.end(),[](Real v){return std::isfinite(v);}) ||
+       !std::all_of(opt.t_out.begin(),opt.t_out.end(),[](Real v){return std::isfinite(v);})) {
+        res.message="SDE inputs and output times must be finite";return res;
+    }
     const std::size_t K = opt.t_out.size();
     res.y.assign(opt.n_paths * K * n, Real{0});
     std::atomic<std::size_t> next{0}, failed{0};
     std::atomic<std::uint64_t> steps{0};
-    std::atomic<bool> cancelled{false};
+    std::atomic<bool> cancelled{false},time_lost{false};
     auto worker = [&] {
         Work w(n);
         std::vector<Real> y(n);
@@ -167,6 +174,7 @@ SdeResult simulate(const SdeSystem& sys, Real t0, std::span<const Real> y0, cons
                 const Real te = opt.t_out[k];
                 while (ok && t < te) {
                     const Real h = std::min(opt.dt, te - t);
+                    if(!(t+h>t)) {time_lost=true;ok=false;break;}
                     ok = step(sys, opt.scheme, t, y, h, rng, w, {});
                     t = (te - t <= opt.dt) ? te : t + h;
                     ++local;
@@ -192,6 +200,9 @@ SdeResult simulate(const SdeSystem& sys, Real t0, std::span<const Real> y0, cons
     if (cancelled) {
         res.status = Status::Cancelled;
         res.message = "cancelled by caller";
+    } else if(time_lost) {
+        res.status=Status::TimeResolutionLost;
+        res.message="SDE time increment is not representable";
     } else if (res.n_failed_paths) {
         res.status = Status::NonFiniteState;
         res.message = std::to_string(res.n_failed_paths) + " paths produced non-finite values (stored as NaN)";

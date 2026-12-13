@@ -1,20 +1,23 @@
 #include "dpd/dust/traps.hpp"
 
 #include <cmath>
+#include <algorithm>
 #include <limits>
+#include <stdexcept>
 
 #include "dpd/dust/constants.hpp"
 
 namespace dpd::dust {
 
 double stationary_vr_cms(const DustModel& m, double r_au, double a_cm) {
+    if(m.lorentz_active()) throw std::invalid_argument("stationary drift is a neutral-grain formula; active Lorentz dynamics require a separate equilibrium solve");
     const Units& u = m.units();
     const Disk& d = m.disk();
     const double vk = m.v_kepler(r_au);                // code units
     const double om = vk / r_au;
     const double St = m.drag(r_au, 0.0, a_cm).tau / u.t0_s * om;
     const double ur = d.ur_cgs(r_au) / u.v0_cms;
-    const double vr = (ur / St - d.beta(r_au) * vk) / (St + 1.0 / St);
+    const double vr = (ur - St * d.beta(r_au) * vk) / (1.0 + St * St);
     return vr * u.v0_cms;
 }
 
@@ -37,6 +40,7 @@ double bisect(F&& f, double a, double b, double fa) {
 }  // namespace
 
 std::vector<DriftZero> drift_zeros(const DustModel& m, double a_cm, double r_min, double r_max, int n) {
+    if (!(a_cm>0) || !(r_min>0 && r_max>r_min) || n<2 || !std::isfinite(a_cm+r_min+r_max)) throw std::invalid_argument("invalid drift scan domain");
     std::vector<DriftZero> out;
     auto f = [&](double r) { return stationary_vr_cms(m, r, a_cm); };
     const double q = std::log(r_max / r_min) / n;
@@ -44,6 +48,12 @@ std::vector<DriftZero> drift_zeros(const DustModel& m, double a_cm, double r_min
     for (int i = 1; i <= n; ++i) {
         const double r1 = r_min * std::exp(q * i);
         const double f1 = f(r1);
+        if (!std::isfinite(f0) || !std::isfinite(f1)) throw std::domain_error("nonfinite drift scan");
+        if (f1==0 && r1<r_max) {
+            const double h=std::min({r1*1e-6,(r1-r_min)/2,(r_max-r1)/2});
+            const double left=f(r1-h),right=f(r1+h);
+            if(left*right<0) out.push_back({r1,left>0});
+        }
         if (f0 != 0 && f1 != 0 && (f0 > 0) != (f1 > 0)) out.push_back({bisect(f, r0, r1, f0), f0 > 0});
         r0 = r1;
         f0 = f1;

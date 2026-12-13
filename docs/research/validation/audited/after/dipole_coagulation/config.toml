@@ -1,0 +1,17 @@
+[experiment]
+module = "coagulation"
+[parameters]
+a_cm = 1e-5
+solid_density_gcc = 3.0
+dust_density_gcc = 1e-12
+bins = 50
+bin_ratio = 1.5
+speed_cms = 10.0
+# Experimental remanent magnetization per magnetic-material volume, not per
+# total grain volume. Unknown composition: treat this as a sensitivity study.
+moment_model = "permanent"
+remanence_emu_cm3 = 100.0
+field_G = 0.1
+bounce_above_cms = 1000.0
+duration_s = 1e6
+outputs = 40

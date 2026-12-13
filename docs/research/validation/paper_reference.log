@@ -1,0 +1,10 @@
+run            : paper_1m_100au
+status         : terminal_event (terminal event 'inner_edge')
+a_init         : 100 cm, r_init = 100 au, drag = both, coagulation = off, sedimentation = on
+t_drift        : 304661 yr
+t_settle first : 251.147 yr, settled (last entry): 16308.5 yr
+max |v_r|      : 54.6303 m/s at r = 0.362476 au
+a_final        : 100 cm (max 100 cm)
+solver         : final method bdf, steps 12027, rejected 1365+37, rhs 46777, jac 856, lu 4090, wall 0.00952279 s
+switch         : t = 47890.9 yr dopri5 -> bdf: step size pinned at explicit stability boundary: 40 of last 50 steps had h*|lambda| >= 2.275000
+WARNING        : Stokes drag used with Re up to 4.337106 > 1: Eq. (2) is outside its validity range (paper uses Re < 1 law only)

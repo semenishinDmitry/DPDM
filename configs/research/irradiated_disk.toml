@@ -1,0 +1,11 @@
+# Synthetic hydrostatic gas fixture, not an inference of Oph 163131.
+[run]
+name = "synthetic_irradiated_disk"
+[particle]
+a_init_cm = 0.01
+r_init_au = 100
+[disk]
+model = "tabulated"
+profile_table = "irradiated_disk.csv"
+profile_cubic = true
+reject_extrapolation = true

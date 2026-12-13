@@ -1,0 +1,8 @@
+[experiment]
+module = "traps"
+disk_config = "../examples/dead_zone_trap.toml"
+[parameters]
+field_G = 3.0
+br_over_bz = 0.5
+r_min_au = 5.0
+r_max_au = 20.0

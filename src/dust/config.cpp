@@ -70,7 +70,7 @@ void check_known(const toml::table& t) {
         {"physics", {"drag", "coagulation", "sedimentation", "dust_to_gas", "sigma_mol_cm2", "mu", "r_in_au",
                      "settle_eps", "charge", "ion_mass_amu"}},
         {"disk", {"model", "alpha", "mdot", "mstar", "vphi2vk", "beta_table", "profile_table", "T1", "rho1", "ur1",
-                  "H1", "perturbation", "bump_amplitude", "bump_r_au", "bump_width_au", "magnetic_tension"}},
+                  "H1", "profile_cubic", "reject_extrapolation", "perturbation", "bump_amplitude", "bump_r_au", "bump_width_au", "magnetic_tension"}},
         {"field", {"B0_G", "exponent", "br_over_bz"}},
         {"solver", {"method", "rtol", "atol", "h_max", "max_steps", "linear_solver", "bdf_max_order", "rk4_step"}},
         {"output", {"save_steps"}},
@@ -172,6 +172,8 @@ RunConfig parse_config(const std::string& text, const std::string& base_dir, con
     get(t, "disk", "bump_r_au", c.disk.bump_r_au);
     get(t, "disk", "bump_width_au", c.disk.bump_width_au);
     get(t, "disk", "magnetic_tension", c.disk.magnetic_tension);
+    get(t, "disk", "profile_cubic", c.disk.profile_cubic);
+    get(t, "disk", "reject_extrapolation", c.disk.reject_extrapolation);
     get(t, "field", "B0_G", c.disk.field.B0_G);
     get(t, "field", "exponent", c.disk.field.exponent);
     get(t, "field", "br_over_bz", c.disk.field.br_over_bz);
@@ -308,6 +310,8 @@ std::string to_toml(const RunConfig& c) {
     kv("bump_r_au", tv(c.disk.bump_r_au));
     kv("bump_width_au", tv(c.disk.bump_width_au));
     kv("magnetic_tension", tv(c.disk.magnetic_tension));
+    kv("profile_cubic", tv(c.disk.profile_cubic));
+    kv("reject_extrapolation", tv(c.disk.reject_extrapolation));
     kv("alpha", tv(c.disk.alpha));
     kv("mdot", tv(c.disk.mdot));
     kv("mstar", tv(c.disk.mstar));

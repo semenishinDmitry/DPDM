@@ -1,0 +1,25 @@
+{
+  "pages": 63,
+  "source_sha256": {
+    "01_motivation.md": "d1240ff78b4ddd9cb1e626eb20b3970fa6482a47321c8e8582133a3699251b39",
+    "02_disks.md": "46035ff821932d88bf82180f8d5314452c64a14f4484184eee4ca0768066444c",
+    "03_grains.md": "4896fdd1de0179bab26cd22433851e9f6baabd9382e92d54d7b82848a572af38",
+    "04_traps.md": "87c298e2cffc4bad17198d3e007dd953a535d34a930926cf3b7664bb199cdad5",
+    "05_settling.md": "28a29683d0ef5bf329bdb9ca34f453fdde7a2811ebd24f07384ba609fc9f5830",
+    "06_alma.md": "474d48d0bad00c6fcc2786d97dcfa1b6cbbc9ede77adc79d5c171f1df5581c1b",
+    "07_magnetism.md": "0dcc1b508c06999e0895513b784a3c20371e8703d7be72d82e3c6f711425cad7",
+    "08_coagulation.md": "925b0e383629b913481b25607a5b0c4be20fee5bd7115daf0211d7230282ffd3",
+    "09_ensembles.md": "9d139940665b6f09c628115d5631100a800cba53fce1d173f7c4bfde8ca07a0a",
+    "10_chemistry.md": "7543a6098a0d3ee8ac96b1c70c439f0a9310d8469fec68ab35139d9a123abf4e",
+    "11_nonideal.md": "39f2f594f61f6d839eeca120a8382fb49370c55633d6e8ab46dc2b114ad561a0",
+    "12_numerics.md": "4b62a7d068568231863012ee7f052ba2f7972601265d703b9812bea7f6937bb4",
+    "13_verification.md": "a6a5a6db0461b9a948951e23deeff40db63fb8129069f5a81ae8ef65dfaf5ef8",
+    "14_experiments.md": "ca7372e586bec7997876fb7848c1e4b4beaae5b178237a4f367501c2268ec712",
+    "15_limits.md": "66347775b894ef5d32686f400a29ca52779587da1b8c081e8c5471cbbaecc696",
+    "16_prospects.md": "ff31d3c4f80c5ac78d2abcda40c54bdb9f0ebef20c7f5ce352a484e9b2732430",
+    "17_appendices.md": "a9213381ff7759a661100c986a41508db33b572e5fd7fb3d41bd24f9238681f9"
+  },
+  "pdf_sha256": "bb0e70a33d69c05438f0aea5d5770c15a875f731d0898ee0e3fd77187b29ac63",
+  "searchable_characters": 109218,
+  "toc_entries": 89
+}

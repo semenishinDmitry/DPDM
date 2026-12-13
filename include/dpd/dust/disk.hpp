@@ -11,6 +11,7 @@
 #pragma once
 
 #include <string>
+#include "dpd/numerics/pchip.hpp"
 #include <vector>
 
 namespace dpd::dust {
@@ -31,6 +32,8 @@ struct FieldParams {
 struct ProfileTable {
     std::vector<double> r_au, T_K, rho_gcc, ur_cms, H_au;
     std::vector<double> beta;        // optional
+    std::vector<double> Sigma_gcm2; // optional full Gaussian surface density
+    std::string provenance;
     std::vector<double> Bz_G, Br_G;  // optional (used for beta via Eq. 16 and the Lorentz force)
 };
 
@@ -70,6 +73,8 @@ struct DiskParams {
     FieldParams field;
     ProfileTable table;            // Tabulated
     std::string table_source;
+    bool profile_cubic = false; // opt-in log-value PCHIP; beta from the same pressure derivative
+    bool reject_extrapolation = false; // legacy default: constant endpoint extension
 };
 
 class Disk {
@@ -121,6 +126,7 @@ private:
     double cT_, cRho_, cUr_, cH_;
     std::vector<double> log_r_;   // tabulated beta or profile radii
     std::vector<double> tab_beta_;
+    numerics::Pchip logT_,logH_,logPressure_;
 };
 
 [[nodiscard]] const char* to_string(DiskModel m) noexcept;

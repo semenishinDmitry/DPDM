@@ -1,0 +1,9 @@
+[experiment]
+module = "snapshots"
+# Optional: snapshot_file = "external_snapshots.txt" (relative to this file)
+[parameters]
+particles = 300
+a_cm = 1e-3
+duration_s = 1e7
+dt_s = 1e4
+outputs = 40
